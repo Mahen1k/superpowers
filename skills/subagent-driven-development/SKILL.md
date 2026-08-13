@@ -30,6 +30,21 @@ that norms say you ask about first (a merge, a push to a shared branch, a
 publish); and a plan so broken that every path forward is a guess. For those,
 stop and ask.
 
+## Accumulated Discoveries
+
+The controller maintains a running list of project discoveries reported by implementer subagents. After each completed task, extract any **Project Discoveries** from the implementer's report and append them to the list.
+
+When dispatching subsequent subagents (Task 2+), include the accumulated discoveries in the prompt:
+
+```
+    ## Accumulated Discoveries
+
+    Previous tasks surfaced these codebase patterns and gotchas:
+    [paste accumulated discoveries here]
+```
+
+This prevents later subagents from re-discovering issues that earlier subagents already found. The controller curates this list - remove duplicates and keep it concise.
+
 ## When to Use
 
 ```dot
